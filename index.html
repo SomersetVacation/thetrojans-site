@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Trojans</title>
+  <meta name="description" content="The Trojans — modern landing page." />
+
+  <style>
+    :root{
+      --bg1: #0b1220;
+      --bg2: #070a12;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.06);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --line: rgba(255,255,255,.14);
+      --shadow: rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height:1.45;
+      background: radial-gradient(1200px 700px at 10% 10%, rgba(0,180,255,.22), transparent 60%),
+                  radial-gradient(900px 600px at 90% 20%, rgba(255,120,0,.18), transparent 55%),
+                  radial-gradient(900px 700px at 50% 95%, rgba(0,255,170,.14), transparent 55%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 56px 18px;
+    }
+    .card{
+      width:min(980px, 100%);
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border-radius: var(--radius);
+      box-shadow: 0 20px 70px var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 34px;
+      position:relative;
+    }
+    .top{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom: 18px;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      border:1px solid var(--line);
+      display:grid;place-items:center;
+      background: rgba(255,255,255,.06);
+      font-weight:800;
+      letter-spacing:.5px;
+    }
+    .brand{
+      display:flex; flex-direction:column;
+      gap:2px;
+    }
+    .brand small{ color: var(--muted); }
+    h1{
+      margin: 18px 0 10px;
+      font-size: clamp(38px, 6vw, 64px);
+      letter-spacing: -1px;
+      line-height: 1.02;
+    }
+    p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(16px, 2.1vw, 19px);
+      max-width: 70ch;
+    }
+    .grid{
+      margin-top: 22px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+    }
+    .panel{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: rgba(255,255,255,.05);
+    }
+    .cta{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      text-decoration:none;
+      font-weight: 700;
+      transition: transform .12s ease, background .12s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); }
+    .btn.primary{
+      background: rgba(0,180,255,.18);
+      border-color: rgba(0,180,255,.35);
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,.14);
+    }
+    ul{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    footer{
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+      color: rgba(255,255,255,.55);
+      font-size: 13px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+      .card{ padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="top">
+        <div class="logo">TT</div>
+        <div class="brand">
+          <strong>The Trojans</strong>
+          <small>thetrojans.au</small>
+        </div>
+      </div>
+
+      <h1>Built for adventure.<br/>More coming soon.</h1>
+      <p>
+        Welcome to The Trojans. This is our landing page — we’ll be adding more content over time.
+        For now, you can reach us or follow along.
+      </p>
+
+      <div class="tag"><span class="dot"></span> Online • updating</div>
+
+      <div class="cta">
+        <a class="btn primary" href="mailto:hello@thetrojans.au">Email us</a>
+        <a class="btn" href="#" onclick="alert('Add your Instagram link here when ready!');return false;">Instagram</a>
+        <a class="btn" href="#" onclick="alert('Coming soon!');return false;">What’s next</a>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <strong>What you’ll find here</strong>
+          <ul>
+            <li>Updates & announcements</li>
+            <li>Trips, projects, and builds</li>
+            <li>Photos and highlights</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <strong>Quick details</strong>
+          <ul>
+            <li>Location: Queensland, AU</li>
+            <li>Status: Under construction</li>
+            <li>Contact: hello@thetrojans.au</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer>
+        <span>© <span id="y"></span> The Trojans</span>
+        <span>Simple. Fast. Secure.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
